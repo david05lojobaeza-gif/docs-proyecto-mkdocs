@@ -1,4 +1,4 @@
-# Incio
+# Inicio
 
 Bienvenido a la documentación técnica de nuestro trabajo de Servicios de red e internet 
 
