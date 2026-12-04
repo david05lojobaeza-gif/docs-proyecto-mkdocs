@@ -1,7 +1,7 @@
 ## Errores comunes
 
+## Clave privada con permisos demasiado abiertos
 !!! failure "Error"
-    **Clave privada con permisos demasiado abiertos**
     
     El cliente SSH detecta que otros usuarios del sistema local tienen permisos de lectura sobre la clave privada y la ignora por seguridad.
 
@@ -19,7 +19,9 @@ Asi se veria
 Se veria asi el error:
 ![Error al cargar la imagen](img/Error2.png)
 
-**Causa:** El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config 
+!!! failure "Error"
+
+El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config 
 
 !!! success "Solución"
     1. Verificar en el servidor remoto que se cumple la matriz estricta de permisos:
@@ -39,7 +41,9 @@ Se veria asi el error:
 
 ## Cambio en la huella digital del servidor remoto 
 
-**Causa:** El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts. 
+!!! failure "Error"
+
+El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts. 
 
 !!! success "Solución"
     Eliminar el registro antiguo asociado a la IP del servidor y volver a aceptar la nueva huella digital:
