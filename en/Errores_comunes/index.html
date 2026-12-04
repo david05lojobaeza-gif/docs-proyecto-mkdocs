@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#common-errors" class="md-skip">
+        <a href="#private-key-with-overly-open-permissions" class="md-skip">
           Skip to content
         </a>
       
@@ -455,52 +455,35 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#common-errors" class="md-nav__link">
+  <a href="#private-key-with-overly-open-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Common Errors
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Common Errors">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-private-key-with-overly-open-permissions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Private key with overly open permissions
+        Private key with overly open permissions
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-public-key-access-denied" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#public-key-access-denied" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Public key access denied
+        Public key access denied
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3-remote-server-fingerprint-change" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#remote-server-fingerprint-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Remote server fingerprint change
+        Remote server fingerprint change
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -564,52 +547,35 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#common-errors" class="md-nav__link">
+  <a href="#private-key-with-overly-open-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Common Errors
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Common Errors">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-private-key-with-overly-open-permissions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Private key with overly open permissions
+        Private key with overly open permissions
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-public-key-access-denied" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#public-key-access-denied" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Public key access denied
+        Public key access denied
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3-remote-server-fingerprint-change" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#remote-server-fingerprint-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Remote server fingerprint change
+        Remote server fingerprint change
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -632,28 +598,26 @@
 
   <h1>Common Errors</h1>
 
-<h2 id="common-errors">Common Errors</h2>
-<h3 id="1-private-key-with-overly-open-permissions">1. Private key with overly open permissions</h3>
+<h2 id="private-key-with-overly-open-permissions">Private key with overly open permissions</h2>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
 <p>The SSH client detects that other local system users have read permissions on the private key and ignores it for security reasons.</p>
 </div>
-<p>This is what the error looks like:</p>
-<p><img alt="Open permissions error" src="../../img/Error.png" /></p>
 <div class="admonition success">
 <p class="admonition-title">Solution</p>
 <p>Restrict permissions on the private key so that only its owner can read and write to it:</p>
 <div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/id_ed25519
 </code></pre></div>
 </div>
-<hr />
-<h3 id="2-public-key-access-denied">2. Public key access denied</h3>
+<p>This is what the error looks like:
+<img alt="Open permissions error" src="../../img/Error.png" /></p>
+<h2 id="public-key-access-denied">Public key access denied</h2>
+<p>This is what the error looks like:
+<img alt="Access denied error" src="../../img/Error2.png" /></p>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
-<p>The remote server rejects the key because the permissions of the ~/.ssh/ directory or the authorized_keys file on the destination are incorrect, the public key was not copied completely, or key authentication is not enabled in sshd_config.</p>
+<p>The remote server rejects the key because the permissions of the <code>~/.ssh/</code> directory or the <code>authorized_keys</code> file on the destination are incorrect, the public key was not copied completely, or key authentication is not enabled in <code>sshd_config</code>.</p>
 </div>
-<p>This is what the error looks like:</p>
-<p><img alt="Access denied error" src="../../img/Error2.png" /></p>
 <div class="admonition success">
 <p class="admonition-title">Solution</p>
 <ol>
@@ -673,11 +637,10 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
 </li>
 </ol>
 </div>
-<hr />
-<h3 id="3-remote-server-fingerprint-change">3. Remote server fingerprint change</h3>
+<h2 id="remote-server-fingerprint-change">Remote server fingerprint change</h2>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
-<p>The destination server has been reinstalled, cloned, or its IP address has been reassigned to another machine, so its host public key does not match the one stored in ~/.ssh/known_hosts.</p>
+<p>The destination server has been reinstalled, cloned, or its IP address has been reassigned to another machine, so its host public key does not match the one stored in <code>~/.ssh/known_hosts</code>.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Solution</p>
