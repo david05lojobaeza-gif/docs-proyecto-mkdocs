@@ -616,8 +616,8 @@
 <img alt="Error al cargar la imagen" src="../img/Error2.png" /></p>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
+<p>El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config</p>
 </div>
-<p>El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config </p>
 <div class="admonition success">
 <p class="admonition-title">Solución</p>
 <ol>
@@ -640,8 +640,8 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
 <h2 id="cambio-en-la-huella-digital-del-servidor-remoto">Cambio en la huella digital del servidor remoto</h2>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
+<p>El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts.</p>
 </div>
-<p>El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts. </p>
 <div class="admonition success">
 <p class="admonition-title">Solución</p>
 <p>Eliminar el registro antiguo asociado a la IP del servidor y volver a aceptar la nueva huella digital:</p>
