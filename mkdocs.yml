@@ -1,0 +1,55 @@
+site_name: Guia basica de las claves SSH
+site_author: Jhon_David
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: blue
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - scheme: slate
+      primary: blue grey
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+  features:
+    - content.code.copy
+    - navigation.footer
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: es
+          default: true
+          name: Español
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            Instalación Mkdocs: MkDocs Installation
+            Inicio: Home
+            Introduccion: Introduction
+            Instalacion: Installation
+            Funcionamiento: How it works
+            Errores comunes: Common Errors
+            Conclusiones: Conclusions
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Instalación Mkdocs: Instalación_Mkdocs.md
+  - Inicio: index.md
+  - Introduccion: introducion.md
+  - Instalacion: instalacion.md
+  - Funcionamiento: funcionamiento.md
+  - Errores comunes: Errores_comunes.md
+  - Conclusiones: Conclusiones.md
