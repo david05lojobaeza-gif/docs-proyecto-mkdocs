@@ -1,5 +1,7 @@
 site_name: Guia basica de las claves SSH
 site_author: Jhon_David
+repo_url: https://github.com/david05lojobaeza-gif/docs-proyecto-mkdocs
+repo_name: david05lojobaeza-gif/docs-proyecto-mkdocs
 
 theme:
   name: material
