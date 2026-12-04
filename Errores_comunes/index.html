@@ -466,6 +466,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clave-privada-con-permisos-demasiado-abiertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clave privada con permisos demasiado abiertos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#acceso-denegado-por-clave-publica" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -558,6 +569,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clave-privada-con-permisos-demasiado-abiertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clave privada con permisos demasiado abiertos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#acceso-denegado-por-clave-publica" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -599,9 +621,9 @@
   <h1>Errores comunes</h1>
 
 <h2 id="errores-comunes">Errores comunes</h2>
+<h2 id="clave-privada-con-permisos-demasiado-abiertos">Clave privada con permisos demasiado abiertos</h2>
 <div class="admonition failure">
 <p class="admonition-title">Error</p>
-<p><strong>Clave privada con permisos demasiado abiertos</strong></p>
 <p>El cliente SSH detecta que otros usuarios del sistema local tienen permisos de lectura sobre la clave privada y la ignora por seguridad.</p>
 </div>
 <div class="admonition success">
@@ -615,7 +637,10 @@
 <h2 id="acceso-denegado-por-clave-publica">Acceso denegado por clave pública</h2>
 <p>Se veria asi el error:
 <img alt="Error al cargar la imagen" src="../img/Error2.png" /></p>
-<p><strong>Causa:</strong> El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config </p>
+<div class="admonition failure">
+<p class="admonition-title">Error</p>
+</div>
+<p>El servidor remoto rechaza la clave porque los permisos del directorio ~/.ssh/ o del archivo authorized_keys en el destino son incorrectos, la clave pública no se copió completa, o la autenticación por clave no está habilitada en sshd_config </p>
 <div class="admonition success">
 <p class="admonition-title">Solución</p>
 <ol>
@@ -636,7 +661,10 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
 </ol>
 </div>
 <h2 id="cambio-en-la-huella-digital-del-servidor-remoto">Cambio en la huella digital del servidor remoto</h2>
-<p><strong>Causa:</strong> El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts. </p>
+<div class="admonition failure">
+<p class="admonition-title">Error</p>
+</div>
+<p>El servidor destino ha sido reinstalado, clonado o su dirección IP ha sido reasignada a otra máquina, por lo que su clave pública de host no coincide con la almacenada en ~/.ssh/known_hosts. </p>
 <div class="admonition success">
 <p class="admonition-title">Solución</p>
 <p>Eliminar el registro antiguo asociado a la IP del servidor y volver a aceptar la nueva huella digital:</p>
