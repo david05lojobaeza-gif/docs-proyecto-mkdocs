@@ -1,13 +1,6 @@
-## Common Errors
-
-### 1. Private key with overly open permissions
-
+## Private key with overly open permissions
 !!! failure "Error"
     The SSH client detects that other local system users have read permissions on the private key and ignores it for security reasons.
-
-This is what the error looks like:
-
-![Open permissions error](img/Error.png)
 
 !!! success "Solution"
     Restrict permissions on the private key so that only its owner can read and write to it:
@@ -15,17 +8,16 @@ This is what the error looks like:
     ```bash
     chmod 600 ~/.ssh/id_ed25519
     ```
+This is what the error looks like:
+![Open permissions error](img/Error.png)
 
----
-
-### 2. Public key access denied
-
-!!! failure "Error"
-    The remote server rejects the key because the permissions of the ~/.ssh/ directory or the authorized_keys file on the destination are incorrect, the public key was not copied completely, or key authentication is not enabled in sshd_config.
+## Public key access denied
 
 This is what the error looks like:
-
 ![Access denied error](img/Error2.png)
+
+!!! failure "Error"
+    The remote server rejects the key because the permissions of the `~/.ssh/` directory or the `authorized_keys` file on the destination are incorrect, the public key was not copied completely, or key authentication is not enabled in `sshd_config`.
 
 !!! success "Solution"
     1. Verify on the remote server that the strict permission matrix is met:
@@ -43,12 +35,10 @@ This is what the error looks like:
         ssh -i ~/.ssh/id_ed25519 usuario@direccion_ip_servidor
         ```
 
----
-
-### 3. Remote server fingerprint change
+## Remote server fingerprint change
 
 !!! failure "Error"
-    The destination server has been reinstalled, cloned, or its IP address has been reassigned to another machine, so its host public key does not match the one stored in ~/.ssh/known_hosts.
+    The destination server has been reinstalled, cloned, or its IP address has been reassigned to another machine, so its host public key does not match the one stored in `~/.ssh/known_hosts`.
 
 !!! success "Solution"
     Remove the old record associated with the server IP and accept the new fingerprint again:
