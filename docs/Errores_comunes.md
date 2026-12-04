@@ -1,5 +1,3 @@
-## Errores comunes
-
 ## Clave privada con permisos demasiado abiertos
 !!! failure "Error"
     
